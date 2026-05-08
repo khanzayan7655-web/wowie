@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Good Morning My Love</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ffe6f0, #e6f7ff);
+  overflow-x: hidden;
+}
+
+.page {
+  display: none;
+  height: 100vh;
+  padding: 40px;
+  text-align: center;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.active {
+  display: block;
+}
+
+h1 {
+  color: #ff4d88;
+}
+
+p {
+  font-size: 1.2rem;
+  color: #444;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #ff4d88;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background: #e6005c;
+}
+
+img {
+  width: 200px;
+  margin-top: 20px;
+  border-radius: 15px;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.heart {
+  font-size: 40px;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% {transform: scale(1);}
+  50% {transform: scale(1.2);}
+  100% {transform: scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>Good Morning My Love 🌸</h1>
+  <div class="heart">❤️</div>
+  <p>Woke up thinking about you... hope your day is as beautiful as your smile 💕</p>
+  <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" />
+  <br>
+  <button onclick="nextPage(2)">Next ➝</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h1>You Are My Sunshine ☀️</h1>
+  <p>Even on cloudy days, your thoughts make everything bright ✨</p>
+  <img src="https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif" />
+  <br>
+  <button onclick="nextPage(1)">⬅ Back</button>
+  <button onclick="nextPage(3)">Next ➝</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h1>I Miss You 💭</h1>
+  <p>Counting moments until I see you again... every second feels long</p>
+  <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" />
+  <br>
+  <button onclick="nextPage(2)">⬅ Back</button>
+</div>
+
+<script>
+function nextPage(num) {
+  let pages = document.querySelectorAll('.page');
+  pages.forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + num).classList.add('active');
+}
+</script>
+
+</body>
+</html>
